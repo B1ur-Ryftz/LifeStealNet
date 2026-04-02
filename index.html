@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifesteal Network</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #262626;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+h1 {
+    color: #ff4d4d;
+    text-align: center;
+    text-transform: uppercase;
+    border-bottom: 2px solid #ff4d4d;
+    padding-bottom: 10px;
+}
+h2 {
+    color: #ff6666;
+    margin-top: 25px;
+}
+.heart {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+.highlight {
+    background-color: #333;
+    padding: 15px;
+    border-left: 4px solid #ff4d4d;
+    border-radius: 5px;
+    margin: 20px 0;
+}
+ul {
+    padding-left: 20px;
+}
+li {
+    margin-bottom: 10px;
+}
+.command {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #000;
+    padding: 2px 5px;
+    color: #00ff00;
+}
+
+/* ENCHANT STYLES (unchanged) */
+.category { margin-bottom: 30px; }
+.enchant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px; }
+.enchant-card { background-color: #2d2d2d; padding: 15px; border-radius: 8px; border-left: 4px solid #ff4d4d; transition: transform 0.2s; }
+.enchant-card:hover { transform: translateY(-5px); background-color: #3d3d3d; }
+.enchant-name { font-weight: bold; color: #ffffff; font-size: 1.1em; }
+.enchant-rarity { font-size: 0.8em; color: #aaaaaa; float: right; font-style: italic; }
+.enchant-desc { margin-top: 5px; font-size: 0.95em; color: #cccccc; }
+.rarity-legendary { border-left-color: #ffcc00; }
+.rarity-rare { border-left-color: #33ccff; }
+.rarity-common { border-left-color: #66ff66; }
+
+/* ONLY ADD */
+.page { display: none; }
+.active { display: block; }
+
+/* PAGE SWITCH BUTTONS (red/black theme) */
+button {
+    background-color: #000;
+    color: #ff4d4d;
+    border: 2px solid #ff4d4d;
+    padding: 10px 18px;
+    margin: 5px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #ff4d4d;
+    color: #000;
+}
+
+button:active {
+    background-color: #cc0000;
+    border-color: #cc0000;
+}
+
+/* IMAGE PAGE */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.image-card {
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #ff4d4d;
+    transition: transform 0.2s;
+}
+
+.image-card:hover {
+    transform: scale(1.05);
+}
+
+.image-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.image-caption {
+    padding: 10px;
+    font-size: 0.9em;
+    color: #ccc;
+    text-align: center;
+}
+
+/* VIDEO PAGE */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.video-card {
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    padding: 10px;
+    border: 2px solid #ff4d4d;
+}
+
+.video-card video {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.video-caption {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: #ccc;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div style="text-align:center; margin-top:10px;">
+<button onclick="showPage('page1')">Overview</button>
+<button onclick="showPage('page2')">Enchants</button>
+<button onclick="showPage('page3')">Images</button>
+<button onclick="showPage('page4')">Videos</button>
+</div>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+
+<div class="container">
+<h1>Lifesteal Network Explained</h1>
+
+<p><strong>Lifesteal Network</strong> is a highly competitive, hardcore Minecraft Survival Multiplayer (SMP) server based on the popular "Lifesteal" plugin. Unlike traditional Minecraft, where death is temporary, Lifesteal turns every battle into a high-stakes competition where your health pool is on the line.</p>
+
+<div class="highlight">
+<strong>The Core Concept:</strong> When you kill another player, you steal one of their <span class="heart">❤</span> hearts, adding it to your own maximum health. When you die to a player, you lose a <span class="heart">❤</span> heart.
+</div>
+
+<h2>Key Mechanics</h2>
+<ul>
+<li><strong>Heart Stealing:</strong> Killing a player removes a heart from them and gives it to you.</li>
+<li><strong>Base Raiding:</strong> Because player health is valuable, this is an "Anarchy-lite" mode where griefing and raiding are allowed.</li>
+</ul>
+
+<h2>Server Features</h2>
+<ul>
+<li><strong>Safe Spawn:</strong> A central hub to prevent spawn-trapping.</li>
+<li><strong>/rtp:</strong> Random teleport command to find a secret location for your base.</li>
+<li><strong>Teams:</strong> Players can form teams to protect their base and share resources.</li>
+<li><strong>Custom Items:</strong> Special items to help defend or attack in PVP.</li>
+</ul>
+
+<h2>Important Commands</h2>
+<ul>
+<li><span class="command">/ls</span>: Shows the main Lifesteal help menu.</li>
+<li><span class="command">/rtp</span>: Teleports you to a random location in the wild.</li>
+<li><span class="command">/team</span>: Manage your alliance.</li>
+<li><span class="command">/customenchants</span>: See all the custom enchants in the game.</li>
+<li><span class="command">/ah</span>: Look at the player run auction.</li>
+<li><span class="command">/shop</span>: See the server run shop where you can buy items.</li>
+</ul>
+
+<p><em>Note: The official, public Lifesteal Network IP is <strong>lifesteal.net</strong>.</em></p>
+</div>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+
+<div class="container">
+<h1>Lifesteal Network Custom Enchantments</h1>
+<p style="text-align: center; color: #ccc;">A guide to custom enchants obtained from E-Scrolls.</p>
+
+<div class="category">
+<h2>Weapon Enchantments</h2>
+<div class="enchant-grid">
+
+<div class="enchant-card rarity-common">
+<span class="enchant-name">Lifesteal</span> <span class="enchant-rarity">Common</span>
+<p class="enchant-desc">20% chance to gain regeneration 2 for 3 seconds upon damaging another player.</p>
+</div>
+
+<div class="enchant-card rarity-common">
+<span class="enchant-name">Sand Paper</span> <span class="enchant-rarity">Common</span>
+<p class="enchant-desc">Deals 50% more damage to armor durability, with a cooldown of 2 seconds.</p>
+</div>
+
+<div class="enchant-card rarity-common">
+<span class="enchant-name">Headless</span> <span class="enchant-rarity">Common</span>
+<p class="enchant-desc">80% chance to drop the head of a player upon killing them.</p>
+</div>
+
+<div class="enchant-card rarity-common">
+<span class="enchant-name">Fling</span> <span class="enchant-rarity">Common</span>
+<p class="enchant-desc">15% chance to fling any player hit 10 blocks into the air.</p>
+</div>
+
+<div class="enchant-card rarity-rare">
+<span class="enchant-name">Trickster</span> <span class="enchant-rarity">Rare</span>
+<p class="enchant-desc">1% chance of scrambling the opposing player's hotbar.</p>
+</div>
+
+<div class="enchant-card rarity-legendary">
+<span class="enchant-name">First Strike</span> <span class="enchant-rarity">Legendary</span>
+<p class="enchant-desc">Deals 75% extra damage if you haven't hit the player in 15 seconds.</p>
+</div>
+
+<div class="enchant-card rarity-legendary">
+<span class="enchant-name">Unbroken Chain</span> <span class="enchant-rarity">Legendary</span>
+<p class="enchant-desc">It adds 5% extra damage per hit, capping at 50%, and only activates after two consecutive hits are landed without the user taking damage.</p>
+</div>
+
+</div>
+</div>
+
+<div class="category">
+<h2> Armor Enchantments</h2>
+<div class="enchant-grid">
+
+<div class="enchant-card rarity-legendary">
+<span class="enchant-name">Heavenly (Helmet)</span> <span class="enchant-rarity">Legendary</span>
+<p class="enchant-desc">Activates a totem on death (5 min cooldown) and heals to full HP.</p>
+</div>
+
+<div class="enchant-card rarity-legendary">
+<span class="enchant-name">Lifebloom (Leggings)</span> <span class="enchant-rarity">Legendary</span>
+<p class="enchant-desc">Radiates permanent regeneration 1 in a 7-block radius for team members.</p>
+</div>
+
+<div class="enchant-card rarity-rare">
+<span class="enchant-name">Clapback (Chestplate)</span> <span class="enchant-rarity">Rare</span>
+<p class="enchant-desc">Returns 100% damage to the attacker and gives slowness 2 for 5 seconds.</p>
+</div>
+
+<div class="enchant-card rarity-rare">
+<span class="enchant-name">Immunity (Boots)</span> <span class="enchant-rarity">Rare</span>
+<p class="enchant-desc">Grants immunity to Poison, Wither, Weakness, and Slow Falling.</p>
+</div>
+
+<div class="enchant-card rarity-rare">
+<span class="enchant-name">Shock (Chestplate)</span> <span class="enchant-rarity">Rare</span>
+<p class="enchant-desc">Causes the hit a player receives to do no damage, this effect refreshes every 30 seconds.</p>
+</div>
+
+<div class="enchant-card rarity-common">
+<span class="enchant-name">Endurance (Leggings)</span> <span class="enchant-rarity">Rare</span>
+<p class="enchant-desc">Grants permanent speed 1.</p>
+</div>
+
+</div>
+</div>
+
+<div class="category">
+<h2> Utility & Misc</h2>
+<div class="enchant-grid">
+
+<div class="enchant-card rarity-rare">
+<span class="enchant-name">Soulbound</span> <span class="enchant-rarity">Rare</span>
+<p class="enchant-desc">Keep items on death, but the enchantment is removed after use.</p>
+</div>
+
+<div class="enchant-card">
+<span class="enchant-name">Telekinesis</span> <span class="enchant-rarity">Common</span>
+<p class="enchant-desc">Puts items directly into inventory after mining or killing.</p>
+</div>
+
+<div class="enchant-card rarity-legendary">
+<span class="enchant-name">Quarry (Pickaxe)</span> <span class="enchant-rarity">Legendary</span>
+<p class="enchant-desc">Mines a 3x2x2 area every time a block is broken.</p>
+</div>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+
+<div class="container">
+<h1>Lifesteal Network Gallery</h1>
+<p style="text-align: center; color: #ccc;">Screenshots and moments from the server.</p>
+
+<div class="image-grid">
+
+<div class="image-card">
+<img src="base.jpg" alt="Base Build">
+<div class="image-caption">Hidden Survival Base</div>
+</div>
+
+<div class="image-card">
+<img src="pvp.jpg" alt="PvP Fight">
+<div class="image-caption">Intense PvP Battle</div>
+</div>
+
+<div class="image-card">
+<img src="spawn.jpg" alt="Spawn Area">
+<div class="image-caption">Server Spawn Area</div>
+</div>
+
+<div class="image-card">
+<img src="raid.jpg" alt="Raid">
+<div class="image-caption">Base Raid in Progress</div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div id="page4" class="page">
+
+<div class="container">
+<h1>Lifesteal Network Videos</h1>
+<p style="text-align: center; color: #ccc;">Clips and highlights from the server.</p>
+
+<div class="video-grid">
+
+<div class="video-card">
+<iframe width="370" height="250" src="https://www.youtube.com/embed/B07pjE8z4nc" title="Cheating | Lifesteal.net | Montage" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="video-caption">PvP Monatge</div>
+</div>
+
+<div class="video-card">
+<iframe width="370" height="250" src="https://www.youtube.com/embed/R4xGbRNBUyo" title="How I Stole Lifesteal.Net&#39;s Biggest Base" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="video-caption">Base Raid</div>
+</div>
+
+<div class="video-card">
+<iframe width="370" height="250" src="https://www.youtube.com/embed/Y95aEVOPhYk" title="The $23,000,000 Netherite Helmet" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="video-caption">Trapping</div>
+</div>
+
+
+</div>
+
+</div>
+</div>
+
+<script>
+function showPage(pageId) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.getElementById(pageId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
